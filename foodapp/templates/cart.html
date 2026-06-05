@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Cart</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<h1>🛒 My Cart</h1>
+
+
+{% for item in cart_items %}
+<div class="cart-item">
+    <h3>{{ item.food.name }}</h3>
+    <p>Price: ₹{{ item.food.price }}</p>
+    <p>
+    <a href="{% url 'decrease_quantity' item.food.id %}">
+        <button>-</button>
+    </a>
+
+    Quantity: {{ item.quantity }}
+
+    <a href="{% url 'increase_quantity' item.food.id %}">
+        <button>+</button>
+    </a>
+</p>
+    <p>Subtotal: ₹{{ item.subtotal }}</p>
+    <a href="{% url 'remove_from_cart' item.food.id %}">
+    <button>❌ Remove</button>
+</a>            
+</div>
+<hr>
+{% endfor %}
+<div class-="total">
+<h2>Total: ₹{{ total }}</h2>
+<a href="{% url 'checkout' %}">
+    <button>Proceed to Checkout ✅</button>
+</a>
+<br><br>
+<a href="{% url 'home' %}">
+    ⬅ Continue Shopping
+</a>
+</div>
+</body>
+</html>

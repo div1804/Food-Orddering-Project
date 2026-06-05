@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order History</title>
+</head>
+<body>
+
+<h1>📜 Order History</h1>
+
+{% for order in orders %}
+
+<div style="border:1px solid black; padding:10px; margin:10px;">
+
+    <h3>Order #{{order.id}}</h3>
+    
+    <p>Customer:{{ order.customer_name }}</p>
+
+    <p>Phone: {{ order.phone }}</p>
+
+    <p>Total: ₹{{ order.total_amount }}</p>
+
+    <p>Date: {{ order.created_at }}</p>
+
+</div>
+
+{% empty %}
+
+<h3>No Orders Found</h3>
+
+{% endfor %}
+
+<a href="{% url 'home' %}">
+    Back to Home
+</a>
+
+</body>
+</html>

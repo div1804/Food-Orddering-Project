@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Ordering</title>
+    <link rel="stylesheet"href="{% static 'css/style.css'%}">
+</head>
+<body>
+    <h1>Welcome to Food Ordering Website 🍔</h1>
+<nav class="navbar">
+    <div class="left-links">
+    <li><a href="{% url 'cart' %}">🛒 Cart ({{ cart_count }})</a></li>
+     <li><a href="{% url 'order_history' %}">📜 Orders</a></li>
+    </div>   
+    <div class="logo">
+        🍔 FoodieHub
+    </div>
+    <div class="categories">
+    <a href="/">All</a>
+
+    {% for category in categories %}
+        <a href="/?category={{ category.id }}">
+            {{ category.name }}
+        </a>
+    {% endfor %}
+</div>
+
+    <ul class="nav-links">
+    <li><a href="{% url 'home' %}">Home</a></li>
+    <li><a href="{% url 'about' %}">About</a></li>
+    <li><a href="{% url 'contact' %}">Contact</a></li>
+
+    {% if user.is_authenticated %}
+        <li><a href="{% url 'logout' %}">Logout</a></li>
+    {% else %}
+        <li><a href="{% url 'login' %}">Login</a></li>
+        <li><a href="{% url 'register' %}">Register</a></li>
+    {% endif %}
+</ul>
+<form method="GET">
+    <input type="text" name="search" placeholder="Search food...">
+    <button type="submit">🔍</button>
+</form>
+</nav>
+<section class="food-container">
+
+{% for food in foods %}
+<div class="food-card">
+
+    <img src="{{ food.image.url }}" alt="{{ food.name }}" width="200">
+
+    <h2>{{ food.name }}</h2>
+
+    <h3>₹{{ food.price }}</h3>
+    
+
+    <a href="{% url 'add_to_cart' food.id %}">
+        <button>🛒 Add to Cart</button>
+    </a>
+
+</div>
+{% endfor %}
+
+</section>
+</body>
+</html>
